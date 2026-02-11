@@ -1,0 +1,268 @@
+EMOTION DETECTION TEST SAMPLES
+======================================================================
+
+Copy and paste any of these examples into the "Detect Emotion" section
+to test the emotion detection feature.
+
+======================================================================
+1. PURE JOY (Expected: Joy ~90%+)
+======================================================================
+
+I am absolutely thrilled and delighted! This is the best day ever! I love 
+this so much, I'm jumping with joy! Everything is perfect and amazing! 
+I can't stop smiling! This makes me so incredibly happy!
+
+---
+
+2. SADNESS (Expected: Sadness ~85%+)
+======================================================================
+
+I feel so sad and hopeless right now. Everything seems dark and 
+meaningless. I'm heartbroken and deeply disappointed. I can't stop 
+crying. This is the worst feeling ever. I just want to disappear.
+
+---
+
+3. ANGER (Expected: Anger ~80%+)
+======================================================================
+
+I am absolutely furious! This is completely unacceptable! I'm so angry 
+I could scream! This infuriates me! How dare they do this to me! 
+I'm livid and enraged! This is outrageous!
+
+---
+
+4. FEAR (Expected: Fear ~85%+)
+======================================================================
+
+I'm terrified and scared out of my mind! I'm so anxious and worried. 
+Everything feels dangerous and threatening. I'm trembling with fear. 
+I don't know what to do. I'm panicking! This is horrifying!
+
+---
+
+5. SURPRISE (Expected: Surprise ~80%+)
+======================================================================
+
+Oh my goodness, I can't believe it! Wow, that's amazing! I'm shocked 
+and astonished! This is completely unexpected! I didn't see that coming 
+at all! That's incredible! Unbelievable!
+
+---
+
+6. DISGUST (Expected: Disgust ~75%+)
+======================================================================
+
+This is absolutely disgusting and repulsive! I'm so revolted by this! 
+It's nauseating and repugnant! This is vile and abhorrent! I find this 
+utterly repulsive! How repulsive! This is detestable!
+
+---
+
+7. NEUTRAL (Expected: Neutral ~70%+)
+======================================================================
+
+The weather today is cloudy. It might rain later. The temperature is 
+around 65 degrees. I need to go to the store. The store closes at 
+nine o'clock. I have three meetings scheduled for tomorrow.
+
+---
+
+8. MIXED EMOTIONS - JOY & SURPRISE
+======================================================================
+
+I can't believe you did this for me! I'm so shocked and thrilled! 
+This is the most wonderful surprise ever! I'm so happy and amazed! 
+Thank you so much! This makes me so incredibly joyful! I'm beyond 
+excited! This is unbelievable!
+
+---
+
+9. MIXED EMOTIONS - SAD & ANGRY
+======================================================================
+
+I'm devastated and furious about what happened! I can't believe they 
+would do this to me! I'm heartbroken and livid! This is infuriating 
+and heartbreaking! I feel betrayed and enraged! This is unbearable!
+
+---
+
+10. COMPLEX - JOY, FEAR & SADNESS
+======================================================================
+
+I'm so excited about this opportunity, but I'm also terrified it might 
+not work out. I'm happy yet anxious. Part of me is thrilled, but another 
+part is deeply worried and sad. I feel hopeful and scared at the same time. 
+It's confusing and overwhelming.
+
+---
+
+11. BUSINESS/PROFESSIONAL (Expected: Neutral/Joy)
+======================================================================
+
+Our company achieved a 25% increase in revenue this quarter. The new 
+marketing strategy was very successful. Employee satisfaction scores 
+improved significantly. We're proud of these results and look forward 
+to continued growth in the next quarter.
+
+---
+
+12. CASUAL/FRIENDLY (Expected: Joy)
+======================================================================
+
+Hey! How are you doing? I had an awesome time with you yesterday! 
+We should definitely hang out again soon! You always make me laugh! 
+You're the best! Let's do this again next weekend!
+
+---
+
+13. DISAPPOINTED/SAD (Expected: Sadness)
+======================================================================
+
+I'm really disappointed with how things turned out. I had such high 
+hopes, but everything fell apart. I feel let down and discouraged. 
+It's hard to accept this failure. I feel so defeated right now. 
+This hurts so much.
+
+---
+
+14. EXCITED/ENTHUSIASTIC (Expected: Joy)
+======================================================================
+
+This is going to be epic! I can't wait for this to happen! I'm so 
+pumped up and energized! This is incredible! I'm thrilled beyond 
+measure! This is going to be awesome! Let's do this!
+
+---
+
+15. WORRIED/ANXIOUS (Expected: Fear)
+======================================================================
+
+I'm really concerned about what might happen. I can't stop worrying 
+about this situation. What if something goes wrong? I'm anxious and 
+stressed out. I don't feel safe about this. I'm nervously anticipating 
+the worst outcome.
+
+---
+
+16. SHORT & SIMPLE EXAMPLES
+======================================================================
+
+Example A: I love it!
+(Expected: Joy)
+
+Example B: I hate this!
+(Expected: Anger)
+
+Example C: I'm scared!
+(Expected: Fear)
+
+Example D: This is terrible!
+(Expected: Sadness/Disgust)
+
+Example E: Wow!
+(Expected: Surprise)
+
+Example F: This is fine.
+(Expected: Neutral)
+
+---
+
+17. SARCASM/IRONIC (Note: Model may have difficulty with sarcasm)
+======================================================================
+
+Oh yeah, that's just great! I absolutely love waiting in traffic for 
+three hours! This is the best thing that could happen to me today! 
+Perfect! Wonderful! Fantastic!
+
+(Note: This might detect as positive because model doesn't understand 
+sarcasm well. It reads the positive words and high emotion.)
+
+---
+
+18. LITERATURE EXCERPT - POSITIVE (Expected: Joy)
+======================================================================
+
+The morning sun broke through the clouds and bathed everything in 
+golden light. Birds sang their cheerful melodies. A gentle breeze 
+carried the sweet scent of flowers. She felt alive, renewed, and 
+absolutely radiant. Everything was beautiful and perfect in this 
+moment of pure bliss.
+
+---
+
+19. LITERATURE EXCERPT - NEGATIVE (Expected: Sadness/Fear)
+======================================================================
+
+The storm raged with terrifying fury. Thunder cracked like whips 
+across the dark sky. Lightning illuminated scenes of devastation. 
+Fear gripped her heart as she huddled in the shadows. The world 
+felt cold, hostile, and utterly hopeless. Despair settled upon 
+her like a heavy blanket.
+
+---
+
+20. REAL WORLD EXAMPLES
+======================================================================
+
+Example 1: "I just got promoted at work! This is such an amazing 
+opportunity! I'm so proud of myself and grateful for this chance!"
+(Expected: Joy)
+
+Example 2: "My pet passed away today. I'm heartbroken. I can't 
+stop crying. I miss them so much. Nothing will be the same without them."
+(Expected: Sadness)
+
+Example 3: "Someone stole my laptop! I'm so angry! How could they do 
+this! This is completely unacceptable! I demand justice!"
+(Expected: Anger)
+
+Example 4: "I have a big presentation tomorrow and I'm so nervous. 
+What if I mess up? I'm really scared of failing in front of everyone."
+(Expected: Fear)
+
+Example 5: "I got tickets to my favorite band's concert! Oh my gosh! 
+I can't believe it! This is the best news ever!"
+(Expected: Joy/Surprise)
+
+======================================================================
+HOW TO USE THESE SAMPLES
+======================================================================
+
+1. Copy any text from above
+2. Go to the "Detect Emotion" section in the app
+3. Paste the text in the textarea
+4. Click "Analyze Emotion"
+5. See the results with emoji and confidence scores!
+
+Try different examples to see how the AI detects emotions!
+
+======================================================================
+INTERESTING TESTS TO TRY
+======================================================================
+
+1. Test Sarcasm: "Oh wonderful, another meeting!"
+   - Will it detect as positive or understand it's negative?
+
+2. Test Mixed Emotions: "I'm so happy yet so scared"
+   - Will it show both emotions?
+
+3. Test Very Short: "😢"
+   - What does it do with emojis only?
+
+4. Test Poetry: Use the literature excerpts
+   - How well does it understand narrative emotions?
+
+5. Test Your Own: Write something personal
+   - How accurate is it for your own text?
+
+======================================================================
+
+Have fun testing! Each text will show you how well the AI understands
+different types of emotional content.
+
+Different emotions will have different confidence levels - that's 
+completely normal! The model is trained to detect subtle emotional 
+nuances in text.
+
+======================================================================

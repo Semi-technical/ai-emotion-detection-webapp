@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Classifier - AI Emotion Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ================================================================ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ================================================================ -->
+    <aside class="sidebar">
+        <!-- Logo/Header -->
+        <div class="sidebar-header">
+            <div class="logo-icon">🧠</div>
+            <h2 class="logo-text">Emotion AI</h2>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-section="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-btn" data-section="detect">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Detect Emotion</span>
+            </button>
+            <button class="nav-btn" data-section="history">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">History</span>
+            </button>
+            <button class="nav-btn" data-section="about">
+                <span class="nav-icon">ℹ️</span>
+                <span class="nav-label">About</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <p class="version">v1.0.0</p>
+        </div>
+    </aside>
+
+    <!-- ================================================================ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ================================================================ -->
+    <main class="main-content">
+        <!-- HOME SECTION -->
+        <section class="section active" id="section-home">
+            <div class="container-md">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Emotion Classifier App</h1>
+                        <p class="hero-subtitle">AI-powered emotion detection using Transformers</p>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">Multi-Emotion Detection</h3>
+                        <p class="feature-desc">Detect multiple emotions simultaneously with confidence scores</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">😊</div>
+                        <h3 class="feature-title">Emoji Mapping</h3>
+                        <p class="feature-desc">Visual representation with animated emoji for each emotion</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">History Tracking</h3>
+                        <p class="feature-desc">Keep track of all your analyses in one place</p>
+                    </div>
+                </div>
+
+                <!-- Example Section -->
+                <div class="example-section">
+                    <h2 class="section-title">Try It Out</h2>
+                    <div class="example-box">
+                        <div class="example-input">
+                            <p class="example-label">Example Input:</p>
+                            <p class="example-text">"I am so happy and excited about this amazing day!"</p>
+                        </div>
+                        <div class="example-arrow">→</div>
+                        <div class="example-output">
+                            <p class="example-label">Example Output:</p>
+                            <div class="example-emotions">
+                                <div class="emotion-badge">
+                                    <span class="emoji">😊</span>
+                                    <span class="emotion-name">Joy</span>
+                                    <span class="confidence">94.5%</span>
+                                </div>
+                                <div class="emotion-badge">
+                                    <span class="emoji">😲</span>
+                                    <span class="emotion-name">Surprise</span>
+                                    <span class="confidence">5.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="cta-section">
+                    <button class="btn btn-primary btn-lg" data-section="detect">
+                        Start Detecting →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETECT EMOTION SECTION -->
+        <section class="section" id="section-detect">
+            <div class="container-md">
+                <div class="page-header">
+                    <h1 class="page-title">Emotion Detection</h1>
+                    <p class="page-subtitle">Enter text to analyze its emotional content</p>
+                </div>
+
+                <!-- Input Form -->
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="emotion-input" class="form-label">Text Input</label>
+                        <textarea
+                            id="emotion-input"
+                            class="form-textarea"
+                            placeholder="Enter text here... (e.g., 'I love this! It's amazing!')"
+                            rows="6"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="char-count">0</span> / 512 characters
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="analyze-btn" class="btn btn-primary btn-lg">
+                            <span class="btn-icon">🔍</span>
+                            Analyze Emotion
+                        </button>
+                        <button id="clear-btn" class="btn btn-secondary">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loading-indicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing emotion...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error-message" class="error-message hidden"></div>
+
+                <!-- Results Container -->
+                <div id="results-container" class="results-container hidden">
+                    <h2 class="results-title">Analysis Results</h2>
+
+                    <!-- Input Summary -->
+                    <div class="result-input-box">
+                        <p class="result-label">Your Input:</p>
+                        <p id="result-text" class="result-text"></p>
+                    </div>
+
+                    <!-- Emotions Grid -->
+                    <div id="emotions-grid" class="emotions-grid"></div>
+
+                    <!-- Emotion Bars -->
+                    <div class="confidence-section">
+                        <h3 class="section-subtitle">Confidence Scores</h3>
+                        <div id="confidence-bars" class="confidence-bars"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section class="section" id="section-history">
+            <div class="container-md">
+                <div class="page-header">
+                    <h1 class="page-title">Analysis History</h1>
+                    <p class="page-subtitle">View all your previous emotion analyses</p>
+                </div>
+
+                <!-- Clear History Button -->
+                <div class="history-actions">
+                    <button id="clear-history-btn" class="btn btn-danger">
+                        🗑️ Clear All History
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="history-loading" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Loading history...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-history" class="empty-state hidden">
+                    <div class="empty-icon">📭</div>
+                    <h3 class="empty-title">No History Yet</h3>
+                    <p class="empty-desc">Start analyzing text to build your history</p>
+                </div>
+
+                <!-- History Cards Container -->
+                <div id="history-container" class="history-grid"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section" id="section-about">
+            <div class="container-md">
+                <div class="page-header">
+                    <h1 class="page-title">About</h1>
+                    <p class="page-subtitle">Learn more about this application</p>
+                </div>
+
+                <!-- About Content -->
+                <div class="about-content">
+                    <div class="about-card">
+                        <h2 class="about-title">What is Emotion Classifier?</h2>
+                        <p class="about-text">
+                            Emotion Classifier is an AI-powered web application that analyzes text to detect
+                            emotional content. Using advanced machine learning models, it can identify multiple
+                            emotions within a single piece of text and provide confidence scores for each emotion.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h2 class="about-title">How It Works</h2>
+                        <p class="about-text">
+                            The application uses the DistilRoBERTa-base transformer model fine-tuned on emotion
+                            classification tasks. Your input text is processed through this neural network to extract
+                            emotional features and predict the likelihood of different emotions.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h2 class="about-title">Technologies</h2>
+                        <div class="tech-stack">
+                            <div class="tech-item">
+                                <span class="tech-icon">🐍</span>
+                                <span class="tech-name">Python 3.9+</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">⚡</span>
+                                <span class="tech-name">Flask</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">🤗</span>
+                                <span class="tech-name">HuggingFace Transformers</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">🗄️</span>
+                                <span class="tech-name">SQLite</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">🎨</span>
+                                <span class="tech-name">HTML5 & CSS3</span>
+                            </div>
+                            <div class="tech-item">
+                                <span class="tech-icon">✨</span>
+                                <span class="tech-name">Vanilla JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <h2 class="about-title">Supported Emotions</h2>
+                        <div class="emotions-list">
+                            <div class="emotion-item">😊 Joy</div>
+                            <div class="emotion-item">😢 Sadness</div>
+                            <div class="emotion-item">😠 Anger</div>
+                            <div class="emotion-item">😨 Fear</div>
+                            <div class="emotion-item">😲 Surprise</div>
+                            <div class="emotion-item">🤢 Disgust</div>
+                            <div class="emotion-item">😐 Neutral</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- SCRIPTS -->
+    <!-- ================================================================ -->
+    <script src="app.js"></script>
+</body>
+</html>
